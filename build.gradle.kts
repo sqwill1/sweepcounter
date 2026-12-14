@@ -11,7 +11,7 @@ base {
 }
 
 repositories {
-    maven("https://minecraft.net") {
+    maven("https://libraries.minecraft.net") {
         name = "Mojang"
     }
     mavenCentral()
