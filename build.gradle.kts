@@ -10,29 +10,37 @@ base {
     archivesName.set(property("archives_base_name") as String)
 }
 
-dependencies {
-    minecraft("com.mojang:minecraft:${property("minecraft_version")}")
-    // Minecraft 26.x uses Mojang's unobfuscated names: do not add Yarn/Intermediary mappings.
-    modImplementation("net.fabricmc:fabric-loader:${property("loader_version")}")
-    modImplementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
-}
-
-java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
-    withSourcesJar()
-}
-
 loom {
     splitEnvironmentSourceSets()
+
     mods {
         create("sweepcounter") {
-            sourceSet(sourceSets.main.get())
-            sourceSet(sourceSets.client.get())
+            sourceSet("main")
+            sourceSet("client")
         }
+    }
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:${property("minecraft_version")}")
+    implementation("net.fabricmc:fabric-loader:${property("loader_version")}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
+}
+
+tasks.processResources {
+    inputs.property("version", project.version)
+
+    filesMatching("fabric.mod.json") {
+        expand("version" to project.version)
     }
 }
 
 tasks.withType<JavaCompile>().configureEach {
     options.release.set(25)
     options.encoding = "UTF-8"
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+    withSourcesJar()
 }
