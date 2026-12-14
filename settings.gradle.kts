@@ -1,15 +1,11 @@
 pluginManagement {
     repositories {
-        maven("https://maven.fabricmc.net/")
+        maven("https://fabricmc.net") {
+            name = "Fabric"
+        }
+        mavenCentral()
         gradlePluginPortal()
-        mavenCentral()
     }
 }
-dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories {
-        maven("https://maven.fabricmc.net/")
-        mavenCentral()
-    }
-}
+
 rootProject.name = "sweepcounter"
