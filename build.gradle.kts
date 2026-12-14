@@ -10,6 +10,13 @@ base {
     archivesName.set(property("archives_base_name") as String)
 }
 
+repositories {
+    maven("https://minecraft.net") {
+        name = "Mojang"
+    }
+    mavenCentral()
+}
+
 loom {
     splitEnvironmentSourceSets()
 
@@ -44,3 +51,4 @@ java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
     withSourcesJar()
 }
+
